@@ -49,8 +49,16 @@ package blender
 
 import "github.com/jacekolszak/pixiq/glsl" 
 
-func Compile(compiler GLSLCompiler) func(sourceSelection image.Selection) (BlendFunc, error) {
-  source := glsl.NewShaderSource(gl)
+type Compiler interface {
+  Compile(source string) (CompiledProgram, error)
+}
+
+type CompiledProgram interface {
+  SetTexture(name string, selection image.Selection)
+}
+
+func Compile(compiler Compiler) func(sourceSelection image.Selection) (BlendFunc, error) {
+  source := glsl.NewShaderSource(compiler)
   source.AddImageSelection("source")
   source.SetMainSource("...some glsl code here")
   program, err := source.Compile()
@@ -63,7 +71,7 @@ func Compile(compiler GLSLCompiler) func(sourceSelection image.Selection) (Blend
 type BlendFunc struct {}
 
 func (f *BlendFunc) Into(target image.Selection) {
-  func := f.program.NewAcceleratedFunction()
+  func := f.program.NewCall()
   func.SetTargetSelection(target)
   func.SetImageSelection("source", f.sourceSelection)
   f.Run()
@@ -75,10 +83,10 @@ func (f *BlendFunc) Into(target image.Selection) {
 ```go
 package glsl
 
-func NewShaderSource(compiler GLSLCompiler) *ShaderSource {
+func NewShaderSource(compiler Compiler) *ShaderSource {
   return &ShaderSource(compiler: compiler, declarations: "", main: "", functions: "")
 }
-type ShaderSource struct {compiler GLSLCompiler}
+type ShaderSource struct {compiler Compiler}
 func (s *ShaderSource) AddImageSelection(name string) {
   // append declaration of texture and 4 uniforms: x,y,w,h
   s.declarations += fmt.Sprintf("%s texture2D\n", name) 
@@ -87,12 +95,18 @@ func (s *ShaderSource)  SetMainSource(main string) {
   s.main = main
 }
 func (s *ShaderSource) Compile() (*Program, error) {
-  s.compiler.Compile(declarations + main + functions) 
+  compiledProgram := s.compiler.Compile(declarations + main + functions) 
   return ...
 }
 
-type Program struct { }
-func (p *Program) NewAcceleratedFunction() {
-  
+type Program struct { compiledProgram glsl. CompiledProgram }
+func (p *Program) NewCall() *Call {
+  return &Call {compiledProgram: compiledProgram}
+}
+
+type Call struct {compiledProgram CompiledProgram}
+func (c *Call) SetTargetSelection(name string, image.Selection) {
+  // validate if given parameter was declared image.Selection
+  c.compiledProgram.SetTexture(name,  image, x, w, h, h)
 }
 ```
