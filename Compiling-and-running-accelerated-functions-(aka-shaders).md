@@ -52,7 +52,7 @@ import "github.com/jacekolszak/pixiq/glsl"
 func Compile(compiler glsl.Compiler) func(sourceSelection image.Selection) (BlendFunc, error) {
   source := glsl.NewShaderSource(compiler)
   source.AddImageSelection("source")
-  source.SetMainSource("...some glsl code here")
+  source.SetMainSource("color = get(selection, x, y)")
   program, err := source.Compile()
   if err != nil { .. }
   return func(sourceSelection ImageSelection) BlendFunc {
@@ -101,6 +101,7 @@ type ShaderSource struct {compiler Compiler}
 func (s *ShaderSource) AddImageSelection(name string) {
   // append declaration of texture and 4 uniforms: x,y,w,h
   s.declarations += fmt.Sprintf("%s texture2D\n", name) 
+  s.functions += "func get(s selection, x, y int) { .... } "
 }
 
 func (s *ShaderSource)  SetMainSource(main string) {
