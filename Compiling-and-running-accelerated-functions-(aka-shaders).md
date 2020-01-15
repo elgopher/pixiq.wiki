@@ -130,12 +130,23 @@ func (c *Call) Run() {
 }
 ```
 
-## Change in image package to support uploading/downloading selections
+## Change in image package to support uploading/downloading selections (instead of image.Image)
 ```go
-func (image.AcceleraratedImage) Upload(x,y,w,h int, source []Color, int stride) {}
-func (image.AcceleraratedImage) Download(x,y,w,h int, target []Color, int stride) {}
+func (image.Selection) Upload(source []Color, stride int) {}
+func (image.AcceleraratedImage) Download(target []Color, stride int) {}
+type AcceleratedImage interface {
+        Upload(x,y,w,h int, pixels []Color, stride int)
+	Download(x,y,w,h int, output []Color, stride int)
+}
 ```
 
 ## Implement compiler in OpenGL
 
 * Use `UNPACK_ROW_LENGTH` for setting stride. 
+```go
+type glProgramCall struct {}
+func (c *glProgramCall) SetTexture(name string, selection image.Selection) {
+  selection.Upload()
+  gl.BindTexture(textureIds[selection.Image()])
+}
+```
