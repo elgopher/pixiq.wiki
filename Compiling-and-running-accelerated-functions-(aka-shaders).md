@@ -70,17 +70,23 @@ func (f *BlendFunc) Into(target image.Selection) {
 }
 ```
 
-## glsl package code
+## glsl package code - create shader source code using handy API
 
 ```go
 package glsl
 
 func NewShaderSource(compiler GLSLCompiler) *ShaderSource {
-  return &ShaderSource(compiler: compiler)
+  return &ShaderSource(compiler: compiler, declarations: "", main: "", functions: "")
 }
 type ShaderSource struct {compiler GLSLCompiler}
-func (*ShaderSource) Compile() error {
-  // concatenate Shader from parts 
-  compiler.Compile(shaderSource) 
+func (s *ShaderSource) AddImageSelection(name string) {
+  // append declaration of texture and 4 uniforms: x,y,w,h
+  s.declarations += fmt.Sprintf("%s texture2D\n", name) 
+}
+func (s *ShaderSource)  SetMainSource(main string) {
+  s.main = main
+}
+func (s *ShaderSource) Compile() error {
+  s.compiler.Compile(declarations + main + functions) 
 }
 ```
