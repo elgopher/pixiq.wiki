@@ -133,7 +133,7 @@ func (c *Call) Run() {
 ## Change in image package to support uploading/downloading selections (instead of image.Image)
 ```go
 func (image.Selection) Upload(source []Color, stride int) {}
-func (image.AcceleraratedImage) Download(target []Color, stride int) {}
+func (image.Selection) Download(target []Color, stride int) {}
 type AcceleratedImage interface {
         Upload(x,y,w,h int, pixels []Color, stride int)
 	Download(x,y,w,h int, output []Color, stride int)
