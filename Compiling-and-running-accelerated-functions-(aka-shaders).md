@@ -41,3 +41,23 @@ source := image.Selection(10,10).WithSize(30,20)
 target := image.WholeImageSelection()
 blend(source).Into(target)
 ```
+
+## Library code:
+
+```go
+package blender
+
+import "github.com/jacekolszak/pixiq/glsl"
+
+function Compile(gl ??) func(source image.Selection) BlendFunc {
+  return func(source ImageSelection) BlendFunc {
+    return &BlendFunc{source: source}
+  }
+}
+
+type BlendFunc struct {}
+
+func (*BlendFunc) Into(target image.Selection) AcceleratedFunction {
+
+}
+```
