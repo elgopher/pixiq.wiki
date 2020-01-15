@@ -34,10 +34,10 @@ The shader program can take parameters as a normal Go function. Same parameter v
 ```go
 // beginning of the program
 var openGL opengl.OpenGL = ...
-b, err := blenders.New(openGL)
+blend, err := blender.Compile(openGL)
 
 // some place in game loop:
 source := image.Selection(10,10).WithSize(30,20)
 target := image.WholeImageSelection()
-b.Blend(source).Into(target)
+blend(source).Into(target)
 ```
