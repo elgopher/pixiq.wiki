@@ -37,7 +37,7 @@ var openGL opengl.OpenGL = ...
 b, err := blenders.New(openGL)
 
 // some place in game loop:
-selection1 := image.WholeImageSelection()
-selection2 := image.Selection(0, 0).WithSize(30,20)
-selection1.ModifyAll(b.blendAt(10, 20, selection2))
+source := image.Selection(10,10).WithSize(30,20)
+target := image.WholeImageSelection()
+b.Blend(source).Into(target)
 ```
