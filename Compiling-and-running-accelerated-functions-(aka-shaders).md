@@ -80,7 +80,12 @@ type Compiler interface {
 }
 
 type CompiledProgram interface {
+  NewCall() ProgramCall
+}
+
+type ProgramCall interface {
   SetTexture(name string, selection image.Selection)
+  Run()
 }
 
 func NewShaderSource(compiler Compiler) *ShaderSource {
@@ -110,13 +115,17 @@ func (s *ShaderSource) Compile() (*Program, error) {
 type Program struct { compiledProgram glsl. CompiledProgram }
 
 func (p *Program) NewCall() *Call {
-  return &Call {compiledProgram: compiledProgram}
+  return &Call {compiledCall: compiledProgram.NewCall()}
 }
 
-type Call struct {compiledProgram CompiledProgram}
+type Call struct {compiledCall CompiledCall}
 
 func (c *Call) SetTargetSelection(name string, image.Selection) {
   // validate if given parameter was declared image.Selection
-  c.compiledProgram.SetTexture(name,  image, x, w, h, h)
+  c.compiledCall.SetTexture(name,  image, x, w, h, h)
+}
+
+func (c *Call) Run() {
+  c.compiledCall.Run()
 }
 ```
