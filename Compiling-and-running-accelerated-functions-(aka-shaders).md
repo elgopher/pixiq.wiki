@@ -62,7 +62,7 @@ func Compile(compiler glsl.Compiler) func(sourceSelection image.Selection) (Blen
 
 type BlendFunc struct {}
 
-func (f *BlendFunc) Into(target image.Selection) {
+func (f BlendFunc) Into(target image.Selection) {
   func := f.program.NewCall()
   func.SetTargetSelection(target)
   func.SetImageSelection("source", f.sourceSelection)
