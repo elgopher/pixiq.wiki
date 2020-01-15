@@ -1,1 +1,1 @@
-* [Compiling and running Shaders](Compiling-and-running-shaders)
+* [Compiling and running Accelerated Functions](Compiling-and-running-accelerated-functions-(aka-shaders))
