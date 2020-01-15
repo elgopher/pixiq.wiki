@@ -1,1 +1,1 @@
-[Compiling and running Shaders](shaders)
+[Compiling and running Shaders](Compiling-and-running-shaders)
