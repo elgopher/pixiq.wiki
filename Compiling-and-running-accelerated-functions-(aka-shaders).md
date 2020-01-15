@@ -49,7 +49,7 @@ package blender
 
 import "github.com/jacekolszak/pixiq/glsl" 
 
-func Compile(gl ???) func(sourceSelection image.Selection) (BlendFunc, error) {
+func Compile(compiler GLSLCompiler) func(sourceSelection image.Selection) (BlendFunc, error) {
   source := glsl.NewShaderSource(gl)
   source.AddImageSelection("source")
   source.SetMainSource("...some glsl code here")
@@ -60,12 +60,27 @@ func Compile(gl ???) func(sourceSelection image.Selection) (BlendFunc, error) {
   }, nil
 }
 
-type BlendFunc struct {} // this is accelerated function with one image.Selection parameter
+type BlendFunc struct {}
 
 func (f *BlendFunc) Into(target image.Selection) {
   func := f.program.NewAcceleratedFunction()
   func.SetTargetSelection(target)
   func.SetImageSelection("source", f.sourceSelection)
   f.Run()
+}
+```
+
+## glsl package code
+
+```go
+package glsl
+
+func NewShaderSource(compiler GLSLCompiler) *ShaderSource {
+  return &ShaderSource(compiler: compiler)
+}
+type ShaderSource struct {compiler GLSLCompiler}
+func (*ShaderSource) Compile() error {
+  // concatenate Shader from parts 
+  compiler.Compile(shaderSource) 
 }
 ```
