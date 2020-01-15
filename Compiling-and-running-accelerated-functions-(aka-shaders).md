@@ -70,7 +70,7 @@ func (f *BlendFunc) Into(target image.Selection) {
 }
 ```
 
-## glsl package code - create shader source code using handy API
+## GLSL package code - create shader source code using handy API
 
 ```go
 package glsl
@@ -129,3 +129,13 @@ func (c *Call) Run() {
   c.compiledCall.Run()
 }
 ```
+
+## Change in image package to support uploading/downloading selections
+```go
+func (image.AcceleraratedImage) Upload(x,y,w,h int, source []Color, int stride) {}
+func (image.AcceleraratedImage) Download(x,y,w,h int, target []Color, int stride) {}
+```
+
+## Implement compiler in OpenGL
+
+* Use `UNPACK_ROW_LENGTH` for setting stride. 
