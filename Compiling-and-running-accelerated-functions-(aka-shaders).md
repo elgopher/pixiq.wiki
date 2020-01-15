@@ -21,4 +21,6 @@ Before the Accelerated Function can be used it should be compiled.
 
 One of the most popular API for using video cards is OpenGL. It compiles programs at runtime. You just pass a source code as a string and OpenGL driver compiles it to a form which can be executed later multiple times (I mean million of times). The OpenGL programs are written in GLSL language. Vulkan on the other hand is a bleeding-edge API which supports compiling shaders before the game is executed (as you normally do with Go source code). Shaders are compiled into some kind of intermediate code (aka bytecode) which then is compiled into machine code at runtime. This feature might be useful some day, because it basically allows to write a shader code in any programming language. 
 
-  
+# Running
+
+When the program is compiled it can be run on the Image. More specifically on the image.Selection. The most usual use case is to modify the whole selection. You can basically run the same function on each pixel from left to right, from top to bottom. Video cards are really good in parallel execution, so they will run this function simultaneously on hundreds of pixels at the same time. On the other hand CPU can run similar function on just few cores (4 to 8 is the usual number of cores today;s computers). 
