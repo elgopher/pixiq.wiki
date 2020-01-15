@@ -60,7 +60,7 @@ func Compile(gl ???) func(sourceSelection image.Selection) (BlendFunc, error) {
   }, nil
 }
 
-type BlendFunc struct {}
+type BlendFunc struct {} // this is accelerated function with one image.Selection parameter
 
 func (f *BlendFunc) Into(target image.Selection) {
   func := f.program.NewAcceleratedFunction()
