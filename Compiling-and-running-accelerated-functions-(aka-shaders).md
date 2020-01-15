@@ -47,10 +47,10 @@ blend(source).Into(target)
 ```go
 package blender
 
-import "github.com/jacekolszak/pixiq/glsl"
+import "github.com/jacekolszak/pixiq/glsl" 
 
-function Compile(gl ??) func(sourceSelection image.Selection) (BlendFunc, error) {
-  source := glsl.NewShaderSource()
+function Compile(gl ???) func(sourceSelection image.Selection) (BlendFunc, error) {
+  source := glsl.NewShaderSource(gl)
   source.AddImageSelection("source")
   source.SetMainSource("...some glsl code here")
   program, err := source.Compile()
