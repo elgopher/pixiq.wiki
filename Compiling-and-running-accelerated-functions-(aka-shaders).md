@@ -23,4 +23,21 @@ One of the most popular API for using video cards is OpenGL. It compiles program
 
 # Running
 
-When the program is compiled it can be run on the Image. More specifically on the image.Selection. The most usual use case is to modify the whole selection. You can basically run the same function on each pixel from left to right, from top to bottom. Video cards are really good in parallel execution, so they will run this function simultaneously on hundreds of pixels at the same time. On the other hand CPU can run similar function on just few cores (4 to 8 is the usual number of cores today;s computers). 
+When the program is compiled it can be run on the Image. More specifically on the image.Selection. The most usual use case is to modify the whole selection. You can basically run the same function on each pixel from left to right, from top to bottom. Video cards are really good in parallel execution, so they will run this function simultaneously on hundreds of pixels at the same time. On the other hand CPU can run similar function on just few cores (4 to 8 is the usual number of cores on today's computers). 
+
+The shader program can take parameters as a normal Go function. Same parameter values are used for reach pixel. 
+
+# Example code
+
+## Game code using some library providing accelerated function:
+
+```go
+// beginning of the program
+var openGL opengl.OpenGL = ...
+b, err := blenders.New(openGL)
+
+// some place in game loop:
+selection1 := image.WholeImageSelection()
+selection2 := image.Selection(0, 0).WithSize(30,20)
+selection1.ModifyAll(b.blendAt(10, 20, selection2))
+```
