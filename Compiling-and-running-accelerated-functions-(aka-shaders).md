@@ -86,7 +86,13 @@ func (s *ShaderSource) AddImageSelection(name string) {
 func (s *ShaderSource)  SetMainSource(main string) {
   s.main = main
 }
-func (s *ShaderSource) Compile() error {
+func (s *ShaderSource) Compile() (*Program, error) {
   s.compiler.Compile(declarations + main + functions) 
+  return ...
+}
+
+type Program struct { }
+func (p *Program) NewAcceleratedFunction() {
+  
 }
 ```
