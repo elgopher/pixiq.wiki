@@ -159,4 +159,4 @@ func (c *glProgramCall) SetTexture(name string, selection image.Selection) {
 * in the first version we can just store a boolean flag telling whether image has been changed in RAM or not. If it has been changed then Upload method is executed, otherwise nothing happens.
 * a game developer might tweak the performance by directly uploading the whole image selection in advance
 * image.Image can also store information what has been uploaded to the GPU and is potentially stale in RAM
-* next time the Image.Get method is called it might download the stale parts of the selection
+* next time the Image.Get method is called it might download the stale parts of the image
