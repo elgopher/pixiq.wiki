@@ -134,7 +134,6 @@ func (c *Call) Run() {
 
 ## Change in image package to support uploading/downloading selections (instead of image.Image)
 ```go
- // this method must be smart and not necessary upload the whole selection (image can track what pixels actually have been changed in RAM). In the first version it might only check it if the whole image has been modified.
 func (image.Selection) Upload() {} 
 type AcceleratedImage interface {
         Upload(x,y,w,h int, pixels []Color, stride int)
@@ -152,3 +151,12 @@ func (c *glProgramCall) SetTexture(name string, selection image.Selection) {
   gl.BindTexture(textureIds[selection.Image()])
 }
 ```
+
+## image.Image optimization
+
+* image.Image can store information which areas of the image have been modified in RAM
+* based on that information it might optimize what is actually uploaded to an AcceleratedImage
+* in the first version we can just store a boolean flag telling whether image has been changed in RAM or not. If it has been changed then Upload method is executed, otherwise nothing happens.
+* a game developer might tweak the performance by directly uploading the whole image selection in advance
+* image.Image can also store information what has been uploaded to the GPU and is potentially stale in RAM
+* next time the Image.Get method is called it might download the stale parts of the selection
