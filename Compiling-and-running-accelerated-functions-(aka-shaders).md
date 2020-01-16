@@ -85,6 +85,7 @@ type CompiledProgram interface {
 
 type ProgramCall interface {
   SetTexture(name string, selection image.Selection)
+  SetInt(name string, val int)
   Run()
 }
 
