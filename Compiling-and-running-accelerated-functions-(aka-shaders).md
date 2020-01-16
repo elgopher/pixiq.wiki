@@ -134,7 +134,8 @@ func (c *Call) Run() {
 
 ## Change in image package to support uploading/downloading selections (instead of image.Image)
 ```go
-func (image.Selection) Upload() {} // this method can be smart and not necessary upload whole selection (image can track what actually has been changed 
+ // this method must be smart and not necessary upload the whole selection (image can track what pixels actually have been changed in RAM). In the first version it might only check it if the whole image has been modified.
+func (image.Selection) Upload() {} 
 type AcceleratedImage interface {
         Upload(x,y,w,h int, pixels []Color, stride int)
 	Download(x,y,w,h int, output []Color, stride int)
