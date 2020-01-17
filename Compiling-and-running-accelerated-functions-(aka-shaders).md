@@ -146,7 +146,7 @@ func (c *Call) Run() {
 ```
 ## image package keeps track of what has changed in the image (both in RAM and VRAM)
 ```go
-type AcceleradedCall interface {} // must be empty
+type AcceleradedCall interface {} // we can add common Set methods here such as SetImageSelection or SetInt
 func (s image.Selection) Modify(acceleratedCall) {
   acceleratedImageSelection := AcceleratedImageSelection{s.x,s.y,s.w,s.h}
   acceleratedImage.Upload(acceleratedImageSelection,s.image.pixels,...) // only if it was changed in memory
