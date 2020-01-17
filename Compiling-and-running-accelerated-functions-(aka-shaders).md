@@ -80,16 +80,16 @@ type Compiler interface {
 }
 
 type CompiledProgram interface {
-	NewAcceleratedFunction() *GLAcceleratedFunction
+	NewAcceleratedCall() *GLAcceleratedCall
 }
 
-type GLAcceleratedFunction struct {
+type GLAcceleratedCall struct {
 }
 
-func (f *GLAcceleratedFunction) SetFloat64(name string, value float64) {
+func (f *GLAcceleratedCall) SetFloat64(name string, value float64) {
 }
 
-type GLAcceleratedFunction interface {
+type GLAcceleratedCall interface {
   SetTexture(name string, selection image.Selection)
   SetInt(name string, val int)
 }
@@ -138,11 +138,11 @@ func (c *Call) Run() {
 ```
 ## image package keeps track of what has changed in the image (both in RAM and VRAM)
 ```go
-type AcceleradedFunction interface {} // it might be useful to add some basic methods to AcceleratedFunction (such as SetImageSelection() or SetInt())
-func (s image.Selection) Modify(acceleratedFunction) {
+type AcceleradedCall interface {} // it might be useful to add some basic methods to AcceleratedCall (such as SetImageSelection() or SetInt())
+func (s image.Selection) Modify(acceleratedCall) {
   acceleratedImageSelection := AcceleratedImageSelection{s.x,s.y,s.w,s.h}
   acceleratedImage.Upload(acceleratedImageSelection,s.image.pixels,...) // only if it was changed in memory
-  acceleratedImage.Modify(acceleratedImageSelection,acceleratedFunction) // this way only image package can execute accelerateFunc
+  acceleratedImage.Modify(acceleratedImageSelection,acceleratedCall) // this way only image package can execute accelerateFunc
   // mark area as changed on the video card
 }
 ```
