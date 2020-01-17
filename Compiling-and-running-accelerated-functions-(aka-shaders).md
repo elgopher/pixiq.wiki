@@ -135,8 +135,9 @@ func (c *Call) Run() {
 ```go
 type AcceleradedFunction interface {}
 func (s image.Selection) Modify(acceleratedFunction) {
-  acceleratedImage.Upload(s.x,s.y,s.w,s.h,s.image.pixels,...) // only if it was changed in memory
-  acceleratedImage.Modify(s.x,s.y,s.w,s.h,acceleratedFunction) // this way only image package can execute accelerateFunc
+  acceleratedImageSelection := AcceleratedImageSelection{s.x,s.y,s.w,s.h}
+  acceleratedImage.Upload(acceleratedImageSelection,s.image.pixels,...) // only if it was changed in memory
+  acceleratedImage.Modify(acceleratedImageSelection,acceleratedFunction) // this way only image package can execute accelerateFunc
   // mark area as changed on the video card
 }
 ```
@@ -145,10 +146,14 @@ func (s image.Selection) Modify(acceleratedFunction) {
 ```go
 func (image.Selection) Upload() {} 
 
+type AcceleratedImageSelection struct {
+  X,Y,Width,Height int
+}
+
 type AcceleratedImage interface {
-        Upload(x,y,w,h int, pixels []Color, stride int)
-	Download(x,y,w,h int, output []Color, stride int)
-        Modify(x,y,w,h int, AcceleradedFunction)
+        Upload(AcceleratedImageSelection, pixels []Color, stride int)
+	Download(AcceleratedImageSelection, output []Color, stride int)
+        Modify(AcceleratedImageSelection, AcceleradedFunction)
 }
 ```
 
