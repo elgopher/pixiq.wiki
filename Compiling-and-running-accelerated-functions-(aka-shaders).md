@@ -91,11 +91,11 @@ type CompiledProgram interface {
 	NewCall() GLAcceleratedCall // no pointer here to avoid escaping GLAcceleratedCall to heap
 }
 
-type GLAcceleratedCall struct {
-}
+type GLAcceleratedCall struct {}
 
-func (f GLAcceleratedCall) SetFloat64(name string, value float64) {
-}
+func (f GLAcceleratedCall) SetFloat64(name string, value float64) {}
+
+func (c GLAcceleratedCall) Program() *Program {} // used by opengl package to find a compiled program
 
 type GLAcceleratedCall interface {
   SetTexture(name string, selection image.Selection)
