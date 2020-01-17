@@ -88,7 +88,7 @@ type Compiler interface {
 }
 
 type CompiledProgram interface {
-	NewCall() GLAcceleratedCall // no pointer here to avoid escaping program to heap
+	NewCall() GLAcceleratedCall // no pointer here to avoid escaping GLAcceleratedCall to heap
 }
 
 type GLAcceleratedCall struct {
