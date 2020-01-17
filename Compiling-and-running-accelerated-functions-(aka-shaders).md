@@ -131,13 +131,26 @@ func (c *Call) Run() {
   c.compiledCall.Run()
 }
 ```
+## image package keeps track of what has changed in the image (both in RAM and VRAM)
+```go
+func (image.Selection) Modify(acceleratedFunction) {
+  acceleratedImage.Upload() // only if it was changed in memory
+  image.acceleratedSelection(...).ModifyAll(acceleratedFunction) // this way only image package can execute accelerateFunc
+  // mark area as changed on the video card
+}
+```
 
 ## Change in image package to support uploading/downloading selections (instead of image.Image)
 ```go
 func (image.Selection) Upload() {} 
+
+type AcceleratedSelection interface {
+        Upload(pixels []Color, stride int)
+	Download(output []Color, stride int)
+}
+
 type AcceleratedImage interface {
-        Upload(x,y,w,h int, pixels []Color, stride int)
-	Download(x,y,w,h int, output []Color, stride int)
+        Selection(x,y,w,h) AcceleratedSelection
 }
 ```
 
