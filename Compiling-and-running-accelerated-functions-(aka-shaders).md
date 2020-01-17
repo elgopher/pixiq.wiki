@@ -88,13 +88,13 @@ type Compiler interface {
 }
 
 type CompiledProgram interface {
-	NewCall() *GLCall
+	NewCall() GLAcceleratedCall // no pointer here to avoid escaping program to heap
 }
 
-type GLCall struct {
+type GLAcceleratedCall struct {
 }
 
-func (f *GLAcceleratedCall) SetFloat64(name string, value float64) {
+func (f GLAcceleratedCall) SetFloat64(name string, value float64) {
 }
 
 type GLAcceleratedCall interface {
@@ -146,7 +146,7 @@ func (c *Call) Run() {
 ```
 ## image package keeps track of what has changed in the image (both in RAM and VRAM)
 ```go
-type AcceleradedCall interface {} // it might be useful to add some basic methods to AcceleratedCall (such as SetImageSelection() or SetInt())
+type AcceleradedCall interface {} // must be empty
 func (s image.Selection) Modify(acceleratedCall) {
   acceleratedImageSelection := AcceleratedImageSelection{s.x,s.y,s.w,s.h}
   acceleratedImage.Upload(acceleratedImageSelection,s.image.pixels,...) // only if it was changed in memory
