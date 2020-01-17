@@ -29,6 +29,15 @@ The shader program can take parameters as a normal Go function. Same parameter v
 
 # Example code
 
+## Low-level example (simplest possible implementation):
+
+```go
+program := gl.Compile("color=vec4(red,1.,1.,1.")
+call := program.NewCall()
+call.SetFloat64("red", 1)
+selection.Modify(call)
+```
+
 ## Game code using some library providing accelerated function:
 
 ```go
@@ -80,10 +89,10 @@ type Compiler interface {
 }
 
 type CompiledProgram interface {
-	NewAcceleratedCall() *GLAcceleratedCall
+	NewCall() *GLCall
 }
 
-type GLAcceleratedCall struct {
+type GLCall struct {
 }
 
 func (f *GLAcceleratedCall) SetFloat64(name string, value float64) {
