@@ -141,7 +141,7 @@ func (s image.Selection) Modify(acceleratedFunction) {
 }
 ```
 
-## Change in image package to support uploading/downloading selections (instead of image.Image)
+## Change in image package to support uploading/downloading of selections
 ```go
 func (image.Selection) Upload() {} 
 
