@@ -73,9 +73,8 @@ type BlendFunc struct {}
 
 func (f BlendFunc) Into(target image.Selection) {
   func := f.program.NewCall()
-  func.SetTargetSelection(target)
   func.SetImageSelection("source", f.sourceSelection)
-  f.Run()
+  target.Modify(func)
 }
 ```
 
