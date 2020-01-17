@@ -80,13 +80,18 @@ type Compiler interface {
 }
 
 type CompiledProgram interface {
-  NewCall() ProgramCall
+	NewAcceleratedFunction() *GLAcceleratedFunction
 }
 
-type ProgramCall interface {
+type GLAcceleratedFunction struct {
+}
+
+func (f *GLAcceleratedFunction) SetFloat64(name string, value float64) {
+}
+
+type GLAcceleratedFunction interface {
   SetTexture(name string, selection image.Selection)
   SetInt(name string, val int)
-  Run()
 }
 
 func NewShaderSource(compiler Compiler) *ShaderSource {
@@ -133,7 +138,7 @@ func (c *Call) Run() {
 ```
 ## image package keeps track of what has changed in the image (both in RAM and VRAM)
 ```go
-type AcceleradedFunction interface {}
+type AcceleradedFunction interface {} // it might be useful to add some basic methods to AcceleratedFunction (such as SetImageSelection() or SetInt())
 func (s image.Selection) Modify(acceleratedFunction) {
   acceleratedImageSelection := AcceleratedImageSelection{s.x,s.y,s.w,s.h}
   acceleratedImage.Upload(acceleratedImageSelection,s.image.pixels,...) // only if it was changed in memory
