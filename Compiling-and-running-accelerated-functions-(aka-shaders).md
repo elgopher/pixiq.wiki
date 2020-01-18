@@ -56,10 +56,10 @@ blend(source).Into(target)
 ```go
 package blender
 
-import "github.com/jacekolszak/pixiq/glsl" 
+import "github.com/jacekolszak/pixiq/glshader" 
 
-func Compile(compiler glsl.Compiler) func(sourceSelection image.Selection) (BlendFunc, error) {
-  source := glsl.NewShaderSource(compiler)
+func Compile(compiler glshader.Compiler) func(sourceSelection image.Selection) (BlendFunc, error) {
+  source := glshader.NewShaderSource(compiler)
   source.AddImageSelection("source")
   source.SetMainSource("color = get(selection, x, y)")
   program, err := source.Compile()
@@ -78,10 +78,10 @@ func (f BlendFunc) Into(target image.Selection) {
 }
 ```
 
-## GLSL package code - create shader source code using handy API
+## glshader package code - create shader source code using handy API
 
 ```go
-package glsl
+package glshader
 
 type Compiler interface {
   Compile(source string) (CompiledProgram, error)
@@ -127,7 +127,7 @@ func (s *ShaderSource) Compile() (*Program, error) {
   return ...
 }
 
-type Program struct { compiledProgram glsl. CompiledProgram }
+type Program struct { compiledProgram glshader. CompiledProgram }
 
 func (p *Program) NewCall() *Call {
   return &Call {compiledCall: compiledProgram.NewCall()}
