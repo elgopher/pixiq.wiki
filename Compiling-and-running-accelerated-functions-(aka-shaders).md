@@ -100,6 +100,8 @@ func (c GLAcceleratedCall) Program() *Program {} // used by opengl package to fi
 type GLAcceleratedCall interface {
   SetTexture(name string, selection image.Selection)
   SetInt(name string, val int)
+  // and maybe some day in the future to support rotating and scaling with smoothing and anti-aliasing (but then Pixiq will become full blown 2D graphics API)
+  SetTransformedTexture(name string, selection image.Selection, matrix TransformationMatrix)
 }
 
 func New(compiler Compiler) *ShaderSource {
