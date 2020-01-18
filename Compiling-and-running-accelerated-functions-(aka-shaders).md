@@ -43,7 +43,7 @@ selection.Modify(call)
 ```go
 // beginning of the program
 var openGL opengl.OpenGL = ...
-blend, err := blender.Compile(openGL)
+blend, err := glblender.Compile(openGL)
 
 // some place in game loop:
 source := image.Selection(10,10).WithSize(30,20)
@@ -54,7 +54,7 @@ blend(source).Into(target)
 ## Library code:
 
 ```go
-package blender
+package glblender
 
 import "github.com/jacekolszak/pixiq/glshader" 
 
