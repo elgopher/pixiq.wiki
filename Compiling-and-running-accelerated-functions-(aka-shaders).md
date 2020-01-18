@@ -59,7 +59,7 @@ package blender
 import "github.com/jacekolszak/pixiq/glshader" 
 
 func Compile(compiler glshader.Compiler) func(sourceSelection image.Selection) (BlendFunc, error) {
-  source := glshader.NewShaderSource(compiler)
+  source := glshader.New(compiler)
   source.AddImageSelection("source")
   source.SetMainSource("color = get(selection, x, y)")
   program, err := source.Compile()
@@ -102,7 +102,7 @@ type GLAcceleratedCall interface {
   SetInt(name string, val int)
 }
 
-func NewShaderSource(compiler Compiler) *ShaderSource {
+func New(compiler Compiler) *ShaderSource {
   return &ShaderSource(
       compiler: compiler, 
       declarations: "", 
