@@ -65,7 +65,7 @@ func Compile(compiler glshader.Compiler) func(sourceSelection image.Selection) (
   program, err := source.Compile()
   if err != nil { .. }
   return func(sourceSelection ImageSelection) BlendFunc {
-    return &BlendFunc{sourceSelection: sourceSelection, program: program}
+    return BlendFunc{sourceSelection: sourceSelection, program: program}
   }, nil
 }
 
