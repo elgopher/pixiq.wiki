@@ -1,1 +1,1 @@
-* [Compiling and running Accelerated Functions](Compiling-and-running-accelerated-functions-(aka-shaders))
+* [Compiling and running Accelerated Functions](Compiling-and-running-accelerated-functions-(aka-shaders)) - Implemented in v0.6.0
