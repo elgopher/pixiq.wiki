@@ -1,4 +1,4 @@
-This is a draft design of accelerated functions (now known as AcceleratedCommands). The feature has been implemented in v0.6.0. The page is left for future reference how the design looked initially.
+***This is a draft design of accelerated functions (now known as AcceleratedCommands). The feature has been implemented in v0.6.0. The page is left for future reference.***
 
 # What is an Accelerated Function?
 
